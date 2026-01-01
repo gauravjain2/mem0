@@ -14,8 +14,14 @@ class AWSBedrockEmbedderConfig(BaseEmbedderConfig):
         task_type: Optional[str] = None,
         title: Optional[str] = None,
         model_kwargs: Optional[Dict[str, Any]] = None,
+        region_name: Optional[str] = None,
+        credentials_profile_name: Optional[str] = None,
+        client: Optional[Any] = None,
     ):
         super().__init__(model, deployment_name, vector_dimension)
         self.task_type = task_type or "retrieval_document"
         self.title = title or "Embeddings for Embedchain"
         self.model_kwargs = model_kwargs or {}
+        self.region_name = region_name
+        self.credentials_profile_name = credentials_profile_name
+        self.client = client

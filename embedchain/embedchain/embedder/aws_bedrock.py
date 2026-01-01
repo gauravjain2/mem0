@@ -24,7 +24,19 @@ class AWSBedrockEmbedder(BaseEmbedder):
         else:
             vector_dimension = self.config.vector_dimension
 
-        embeddings = BedrockEmbeddings(model_id=self.config.model, model_kwargs=self.config.model_kwargs)
+        bedrock_kwargs = {
+            "model_id": self.config.model,
+            "model_kwargs": self.config.model_kwargs,
+        }
+        
+        if self.config.region_name is not None:
+            bedrock_kwargs["region_name"] = self.config.region_name
+        if self.config.credentials_profile_name is not None:
+            bedrock_kwargs["credentials_profile_name"] = self.config.credentials_profile_name
+        if self.config.client is not None:
+            bedrock_kwargs["client"] = self.config.client
+
+        embeddings = BedrockEmbeddings(**bedrock_kwargs)
         embedding_fn = BaseEmbedder._langchain_default_concept(embeddings)
 
         self.set_embedding_fn(embedding_fn=embedding_fn)
